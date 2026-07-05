@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  A single source of truth for the palette lives in tailwind.config.ts. These
+  variables mirror it for the rare spot where a raw CSS value is easier, such as
+  chart fills. SGTrader is dark only by design, the financial terminal look.
+*/
+:root {
+  --background: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --ink: #e6edf3;
+  --muted: #8b949e;
+  --positive: #3fb950;
+  --negative: #f85149;
+  --primary: #58a6ff;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--ink);
+}
+
+/* Numbers read better in a monospace face, the way a trading terminal shows
+   them. Apply .tabular to any figure that should line up in a column. */
+.tabular {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, quiet scrollbars so long holdings tables do not shout. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
